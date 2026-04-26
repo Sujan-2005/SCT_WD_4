@@ -2,7 +2,6 @@
 
 A clean, modern, and fully functional to-do application built with vanilla HTML, CSS, and JavaScript. TaskFlow helps you stay organized with an intuitive interface, smart filtering, due dates, and persistent local storage.
 
-![TaskFlow Screenshot](https://via.placeholder.com/800x500/171e19/ffffff?text=TaskFlow+App)
 
 ## Features
 
