@@ -1,0 +1,703 @@
+/* ============================================
+   TaskFlow - Modern To-Do App Styles
+   ============================================ */
+
+/* CSS Custom Properties */
+:root {
+    --primary: #171e19;
+    --accent: #ca0013;
+    --background: #eeebe3;
+    --sage-light: #d4ddd6;
+    --sage-medium: #a8b5aa;
+    --sage-dark: #6b7a6d;
+    --white: #ffffff;
+    --text-primary: #171e19;
+    --text-secondary: #6b7a6d;
+    --text-muted: #a8b5aa;
+    --shadow-sm: 0 2px 8px rgba(23, 30, 25, 0.06);
+    --shadow-md: 0 4px 16px rgba(23, 30, 25, 0.1);
+    --shadow-lg: 0 8px 32px rgba(23, 30, 25, 0.14);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+    --transition-slow: 0.4s ease;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+/* App Container */
+.app-container {
+    width: 100%;
+    max-width: 640px;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: 40px;
+    animation: fadeInUp 0.5s ease;
+}
+
+/* Header */
+.app-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.logo i {
+    font-size: 28px;
+    color: var(--accent);
+}
+
+.logo h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* Input Section */
+.input-section {
+    margin-bottom: 24px;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 14px 18px;
+    border: 2px solid var(--sage-light);
+    border-radius: var(--radius-md);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: var(--white);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    outline: none;
+}
+
+#taskInput::placeholder {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+#taskInput:focus {
+    border-color: var(--sage-medium);
+    box-shadow: 0 0 0 3px rgba(168, 181, 170, 0.2);
+}
+
+#taskDateTime {
+    padding: 14px 16px;
+    border: 2px solid var(--sage-light);
+    border-radius: var(--radius-md);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--white);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    outline: none;
+    cursor: pointer;
+    min-width: 180px;
+}
+
+#taskDateTime:focus {
+    border-color: var(--sage-medium);
+    box-shadow: 0 0 0 3px rgba(168, 181, 170, 0.2);
+}
+
+.btn-add {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    white-space: nowrap;
+}
+
+.btn-add:hover {
+    background: #2a3530;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-add:active {
+    transform: translateY(0);
+}
+
+.btn-add i {
+    font-size: 14px;
+}
+
+.error-message {
+    font-size: 13px;
+    color: var(--accent);
+    margin-top: 8px;
+    min-height: 20px;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.error-message.visible {
+    opacity: 1;
+}
+
+/* Filter Section */
+.filter-section {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--sage-light);
+}
+
+.filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: transparent;
+    border: 1.5px solid var(--sage-light);
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+    border-color: var(--sage-medium);
+    color: var(--text-primary);
+    background: rgba(168, 181, 170, 0.1);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.filter-btn .count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    background: rgba(23, 30, 25, 0.1);
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 600;
+    color: inherit;
+}
+
+.filter-btn.active .count {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Task List */
+.task-list-section {
+    min-height: 200px;
+}
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Task Item */
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--white);
+    border: 1.5px solid var(--sage-light);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+    animation: slideIn 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.task-item:hover {
+    border-color: var(--sage-medium);
+    box-shadow: var(--shadow-sm);
+    transform: translateX(3px);
+}
+
+.task-item.removing {
+    animation: slideOut 0.3s ease forwards;
+}
+
+.task-item.completed {
+    background: rgba(212, 221, 214, 0.3);
+    border-color: var(--sage-light);
+}
+
+.task-item.completed:hover {
+    border-color: var(--sage-medium);
+}
+
+/* Checkbox */
+.task-checkbox {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--sage-medium);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.task-checkbox:hover {
+    border-color: var(--sage-dark);
+}
+
+.task-checkbox:checked {
+    background: var(--sage-dark);
+    border-color: var(--sage-dark);
+}
+
+.task-checkbox:checked::after {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 12px;
+    color: var(--white);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Task Content */
+.task-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    word-break: break-word;
+    transition: all var(--transition-normal);
+}
+
+.task-item.completed .task-name {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.task-meta i {
+    font-size: 11px;
+    color: var(--sage-medium);
+}
+
+.task-item.completed .task-meta {
+    color: var(--text-muted);
+}
+
+/* Task Actions */
+.task-actions {
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.task-item:hover .task-actions {
+    opacity: 1;
+}
+
+.task-btn {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 14px;
+}
+
+.task-btn:hover {
+    background: var(--sage-light);
+    color: var(--text-primary);
+}
+
+.task-btn.btn-delete:hover {
+    background: rgba(202, 0, 19, 0.1);
+    color: var(--accent);
+}
+
+.task-btn.btn-complete:hover {
+    background: rgba(107, 122, 109, 0.15);
+    color: var(--sage-dark);
+}
+
+/* Empty State */
+.empty-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+}
+
+.empty-state.visible {
+    display: flex;
+}
+
+.empty-state i {
+    font-size: 48px;
+    color: var(--sage-light);
+    margin-bottom: 16px;
+}
+
+.empty-state p {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(23, 30, 25, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal.visible {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 480px;
+    animation: scaleIn 0.3s ease;
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--sage-light);
+}
+
+.modal-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.modal-close {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 16px;
+    transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+    background: var(--sage-light);
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#editTaskInput,
+#editTaskDateTime {
+    padding: 14px 16px;
+    border: 2px solid var(--sage-light);
+    border-radius: var(--radius-md);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--text-primary);
+    background: var(--white);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    outline: none;
+    width: 100%;
+}
+
+#editTaskInput:focus,
+#editTaskDateTime:focus {
+    border-color: var(--sage-medium);
+    box-shadow: 0 0 0 3px rgba(168, 181, 170, 0.2);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px 24px;
+}
+
+.btn-cancel {
+    padding: 10px 20px;
+    background: transparent;
+    border: 1.5px solid var(--sage-light);
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-cancel:hover {
+    border-color: var(--sage-medium);
+    color: var(--text-primary);
+    background: rgba(168, 181, 170, 0.1);
+}
+
+.btn-save {
+    padding: 10px 24px;
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-save:hover {
+    background: #2a3530;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    body {
+        padding: 0;
+        background: var(--white);
+    }
+
+    .app-container {
+        border-radius: 0;
+        box-shadow: none;
+        padding: 24px 20px;
+        max-width: 100%;
+    }
+
+    .logo h1 {
+        font-size: 26px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    #taskDateTime {
+        min-width: 100%;
+    }
+
+    .btn-add {
+        justify-content: center;
+    }
+
+    .filter-section {
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        flex: 1;
+        min-width: 90px;
+        justify-content: center;
+    }
+
+    .task-actions {
+        opacity: 1;
+    }
+
+    .task-item:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .filter-btn span:not(.count) {
+        display: none;
+    }
+
+    .filter-btn i {
+        margin-right: 4px;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--sage-light);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--sage-medium);
+}
+
